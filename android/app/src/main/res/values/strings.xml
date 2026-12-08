@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Darts Party</string>
+    <string name="title_activity_main">Darts Party</string>
+    <string name="package_name">de.mikemast.dartsparty</string>
+    <string name="custom_url_scheme">de.mikemast.dartsparty</string>
+</resources>

@@ -1,0 +1,7 @@
+{
+  "appId": "de.mikemast.dartsparty",
+  "appName": "Darts Party",
+  "webDir": "www",
+  "backgroundColor": "#0a0e0c",
+  "android": { "allowMixedContent": false }
+}

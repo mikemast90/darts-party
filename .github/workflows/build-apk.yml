@@ -42,8 +42,8 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          if ! ./gradlew assembleRelease --no-daemon 2>&1 | tee build.log; then
-            msg=$(grep -E "error|Error|FAILURE|What went wrong|wrong:|> |Could not|failed" build.log | grep -v "^> Task" | head -40 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')
+          if ! ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log; then
+            msg=$( (grep -A12 "What went wrong" build.log; grep -E "Caused by|problem occurred|project :|at .*gradle" build.log | head -25) | head -45 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')
             echo "::error title=Gradle::$msg"
             exit 1
           fi
